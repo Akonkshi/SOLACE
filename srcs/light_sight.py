@@ -196,7 +196,7 @@ else:
             if inside[i] and inside[i + 1] and inside[i + nu + 1] and inside[i + nu]:
                 mesh.Faces.AddFace(i, i + 1, i + nu + 1, i + nu)
     mesh.Normals.ComputeNormals()
-    mesh.Compact()
+    # (no mesh.Compact(): it would delete unused vertices and shift indices vs the grid)
 
     # ------------------------------------------------------------ A5: 3D landscape
     landscape = mesh.DuplicateMesh()
