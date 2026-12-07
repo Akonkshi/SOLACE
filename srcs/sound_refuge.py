@@ -67,7 +67,7 @@ def num(x, default):
 def as_list(x):
     if x is None:
         return []
-    if not isinstance(x, (list, tuple)):
+    if not isinstance(x, (list, tuple, System.Collections.IList)):
         return [x]
     return list(x)
 
@@ -215,7 +215,7 @@ noise_load, escape, escape_m, score, warnings, report = [], [], [], [], [], []
 mean_score = 0.0
 info = ""
 
-P = [(p.X, p.Y) for p in as_list(pts)]
+P = points_from(pts)        # accepts Point3d or Rhino object ids
 ins = [bool(b) for b in as_list(inside)]
 ex = [float(x) for x in as_list(exposure)]
 gl = [float(x) for x in as_list(glare)]

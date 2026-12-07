@@ -1,6 +1,18 @@
 # SOLACE: Grasshopper setup, step by step
 
-About **45 minutes**. When you're done, your canvas will have this chain:
+## Quick start (2 minutes): open the ready-made file
+1. In Rhino 8, open **`gh/SOLACE_test_plans.3dm`**. It holds the original plan and the improved plan.
+2. Type `Grasshopper`, then *File → Open* **`gh/SOLACE.gh`**.
+
+It contains the full chain for **both** plans: Geometry Pipelines → 1 Light & Sight → B Sound & Refuge → 2 Visuals. It also has one shared set of sliders, the presets, the legend, the previews and colour-coded groups. The improved plan appears 20 m to the right of the original.
+
+> **Rebuild from scratch:** open an empty Rhino file, type `ScriptEditor`, open `scripts/build_grasshopper_file.py` and press Run. The builder draws both plans, builds the definition, runs it and saves `gh/SOLACE.gh`. Its check results go to `gh/build_report.txt`. Re-run it after changing any file in `srcs/`, because the script components hold a copy of the code.
+
+The rest of this guide explains how to build the same thing by hand.
+
+---
+
+About **45 minutes** to build by hand. When you're done, your canvas will have this chain:
 
 ```
  Geometry Pipelines          COMPONENT 1               PERSON B                 COMPONENT 2

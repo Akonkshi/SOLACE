@@ -41,7 +41,7 @@ import rhinoscriptsyntax as rs
 def curves_from(x):
     if x is None:
         return []
-    if not isinstance(x, (list, tuple)):
+    if not isinstance(x, (list, tuple, System.Collections.IList)):
         x = [x]
     out = []
     for c in x:

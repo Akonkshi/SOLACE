@@ -44,7 +44,7 @@ BEACON_H = 1.2
 def opt(name, default):
     """Value of an optional input; works even if the input was never created."""
     v = globals().get(name)
-    if v is None or (isinstance(v, (list, tuple)) and len(v) == 0):
+    if v is None or (isinstance(v, (list, tuple, System.Collections.IList)) and len(v) == 0):
         return default
     return v
 
@@ -70,7 +70,7 @@ def wall_segments(x):
     segs = []
     if x is None:
         return segs
-    if not isinstance(x, (list, tuple)):
+    if not isinstance(x, (list, tuple, System.Collections.IList)):
         x = [x]
     for c in x:
         if isinstance(c, System.Guid):
@@ -111,6 +111,17 @@ landscape = None
 contours, circles, rings, beacons, walls3d = [], [], [], [], []
 legend_colors, legend_tags = [], []
 info = ""
+
+def to_point(p):
+    """Point3d from a point, a Grasshopper/Rhino object id or a Point object."""
+    if isinstance(p, System.Guid):
+        p = rs.coerce3dpoint(p)
+    if hasattr(p, "Location"):
+        p = p.Location
+    return p
+
+
+pts = [to_point(p) for p in (pts or [])]
 
 if not pts or not nu or not nv:
     info = "Connect pts, nu, nv and inside from component 1."
