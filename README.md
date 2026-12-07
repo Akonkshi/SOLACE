@@ -99,12 +99,12 @@ SOLACE_Quiet   ─────────────────────�
 - grid index `i = v * nu + u`, row by row from the bottom-left
 - every list has one value per grid point; points outside rooms stay in the list with value 0
 - fixed 0 to 1 scaling, 1 = more load, so two plans can be compared directly
-- the visuals use a fixed colour scale (full red = 0.70) and a 5-stop palette:
-  deep blue → teal → yellow → orange → red
+- the visuals use a fixed colour scale (full colour = 0.70) and a 5-stop palette:
+  periwinkle → aqua → peach → pink → magenta
 
 ![3D sensory landscape](docs/img/landscape_original.svg)
 
-*3D sensory landscape of the original plan: height and colour = load, walls 3 m, white
+*3D sensory landscape of the original plan: height and colour = load, walls 3 m, violet
 beacons = warnings.*
 
 ## Quick start

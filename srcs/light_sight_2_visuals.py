@@ -16,9 +16,9 @@ INPUTS   pts         Point3d  List   from component 1
          noise_load  float    List   from Person B, so 'show' can display it
          escape      float    List   from Person B, so 'show' can display it
          show        int      Item   Value List: 0 score, 1 exposure, 2 glare, 3 noise, 4 escape
-         vmax        float    Item   value shown as full red (default 0.7). Keep it FIXED
+         vmax        float    Item   value shown as full magenta (default 0.7). Keep it FIXED
                                      when comparing plans, so the colours mean the same thing
-         height      float    Item   landscape height in metres at full red (default 4)
+         height      float    Item   landscape height in metres at full magenta (default 4)
          contour     float    Item   contour line spacing in metres (default 0.25, 0 = none)
 OUTPUTS  mesh, landscape, contours, circles, rings, beacons, walls3d,
          legend_colors, legend_tags, info

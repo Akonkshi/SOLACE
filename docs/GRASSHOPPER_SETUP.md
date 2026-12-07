@@ -213,7 +213,7 @@ This canvas then doubles as your **system architecture** slide.
 
 ## Shots for the video
 1. Top view of the **original plan heatmap**. Change `show` from 1 to 4 to show each measure, then back to 0 for the combined score.
-2. Move **`w_noise`** from 0 to 3, then set the **preset** to *Noise sensitive*: the hall and Room B turn red.
+2. Move **`w_noise`** from 0 to 3, then set the **preset** to *Noise sensitive*: the hall and Room B turn pink and magenta.
 3. Switch to the **3D landscape** and orbit slowly. The warning beacons rise from the peaks.
 4. **Before and after** side by side: the peaks shrink and the warnings drop from about 29 to 13.
 5. **Live edit:** in Rhino, drag a noise point or a wall on `SOLACE_Walls`. The heatmap updates straight away.
