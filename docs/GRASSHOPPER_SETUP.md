@@ -177,12 +177,12 @@ Pipelines update by themselves when you edit the drawing in Rhino.
 
 | Geometry | Colour |
 |---|---|
-| `walls3d` | light grey, alpha about 80 (see-through) |
-| `rings` + `beacons` | white |
-| `contours` | dark grey |
+| `walls3d` | dark grey, alpha about 60 (see-through) |
+| `rings` + `beacons` | deep violet |
+| `contours` | white, slightly transparent |
 
 4. **Legend:** *Display → Legend*. Connect `legend_colors` → **C** and `legend_tags` → **T**.
-5. **Rhino viewport:** use the **Rendered** or **Arctic** display mode with a dark background. Grasshopper's mesh colours show in both.
+5. **Rhino viewport:** use the **Arctic** or **Rendered** display mode with a white background. Grasshopper's mesh colours show in both.
 6. **Grid:** set `spacing` to **0.5** for the final screenshots and video (smoother, and still under a second).
 
 ---
@@ -202,10 +202,10 @@ Select each set of components, press `Ctrl+G` to group it, then right-click the 
 
 | Group | Colour |
 |---|---|
-| **INPUT** (pipelines) | grey |
-| **A: LIGHT & SIGHT** (component 1) | yellow |
-| **B: SOUND & REFUGE** (component B and its sliders) | teal |
-| **VISUALS** (component 2, previews, legend) | blue |
+| **INPUT** (pipelines) | lavender grey |
+| **A: LIGHT & SIGHT** (component 1) | peach |
+| **B: SOUND & REFUGE** (component B and its sliders) | aqua |
+| **VISUALS** (component 2, previews, legend) | pink |
 
 This canvas then doubles as your **system architecture** slide.
 

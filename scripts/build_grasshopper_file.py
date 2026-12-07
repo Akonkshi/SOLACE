@@ -284,9 +284,9 @@ def build_chain(label, sfx, ctl, x0, y0):
 
     # display
     cps = []
-    for k, (names, argb) in enumerate([(("walls3d",), (70, 225, 225, 230)),
-                                       (("rings", "beacons"), (255, 255, 255, 255)),
-                                       (("contours",), (255, 40, 40, 45))]):
+    for k, (names, argb) in enumerate([(("walls3d",), (60, 40, 40, 60)),
+                                       (("rings", "beacons"), (255, 81, 87, 214)),
+                                       (("contours",), (200, 255, 255, 255))]):
         cp = from_server("Custom Preview")
         add(cp, x0 + 1560, y0 + 80 * k, "preview " + names[0])
         for n in names:
@@ -315,10 +315,10 @@ def build_chain(label, sfx, ctl, x0, y0):
     objs["b"] += [pb, pr_, pm]
     objs["v"].append(pv)
 
-    group("INPUT %s: SOLACE%s layers" % (label, sfx), (150, 200, 200, 200), objs["input"])
-    group("A: LIGHT & SIGHT (%s)" % label, (150, 250, 222, 80), objs["a"])
-    group("B: SOUND & REFUGE (%s)" % label, (150, 38, 166, 176), objs["b"])
-    group("VISUALS (%s)" % label, (150, 90, 120, 220), objs["v"])
+    group("INPUT %s: SOLACE%s layers" % (label, sfx), (150, 225, 222, 235), objs["input"])
+    group("A: LIGHT & SIGHT (%s)" % label, (150, 255, 196, 160), objs["a"])
+    group("B: SOUND & REFUGE (%s)" % label, (150, 120, 205, 215), objs["b"])
+    group("VISUALS (%s)" % label, (150, 244, 128, 196), objs["v"])
     return {"a1": a1, "b": b, "v": v}
 
 
