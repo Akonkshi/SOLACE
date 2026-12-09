@@ -83,7 +83,7 @@ Rhino layers                      Grasshopper
 SOLACE_Rooms   ─┐
 SOLACE_Walls   ─┼─► [1] Light & Sight ──pts, nu, nv, inside,──► [B] Sound & Refuge ──score, warnings,──► [2] Visuals ──► heatmap mesh
 SOLACE_Windows ─┘     analysis           exposure, glare            noise, escape,       noise, escape          3D landscape
-SOLACE_Noise   ───────────────────────────────────────────►         report, CSV                                contours
+SOLACE_Noise   ───────────────────────────────────────────►         report                                     contours
 SOLACE_Quiet   ───────────────────────────────────────────►                                                    warning rings + beacons
                                                                                                                 3D walls, legend
 ```
@@ -91,7 +91,7 @@ SOLACE_Quiet   ─────────────────────�
 | Component | File | Inputs | Outputs |
 |---|---|---|---|
 | **1 Light & Sight** | `srcs/light_sight_1_analysis.py` | rooms, walls, windows, spacing, rays | pts, nu, nv, inside, exposure, glare, info |
-| **B Sound & Refuge** | `srcs/sound_refuge.py` | the 6 above + rooms, walls, noise, quiet, preset, 4 weights, warn_score, warn_dist, csv_path, export | noise_load, escape, escape_m, score, warnings, report, mean_score, info |
+| **B Sound & Refuge** | `srcs/sound_refuge.py` | the 6 above + rooms, walls, noise, quiet, preset, 4 weights, half_dist, wall_pass, far_walk, warn_score, warn_dist | noise_load, escape, escape_m, score, warnings, report, mean_score, info |
 | **2 Visuals** | `srcs/light_sight_2_visuals.py` | pts, nu, nv, inside, exposure, glare, score, warnings (+ optional walls, noise_load, escape, show, vmax, height, contour) | mesh, landscape, contours, circles, rings, beacons, walls3d, legend_colors, legend_tags, info |
 
 **Data contract** (shared by all three components, so they can be developed separately):
@@ -113,10 +113,12 @@ You need **Rhino 8** (Grasshopper's Python 3 Script component).
 
 1. Open `gh/SOLACE_test_plans.3dm` in Rhino.
 2. Type `Grasshopper` and open `gh/SOLACE.gh`.
-3. Both plans are analysed at once: **ORIGINAL** at the top of the canvas, **IMPROVED**
-   below. Change the shared controls on the left (grid spacing, preset, weights,
-   colour scale, `show`) and watch both update.
-4. Optional: set `csv_path` and click **export** for a per-point CSV.
+3. The canvas reads left to right: **0 The plan** (five geometry params) → **1 Light & Sight**
+   → **B Sound & Refuge** → **2 Visuals**. Each part has its own sliders next to it.
+4. To analyse the improved plan (or your own), right-click each geometry param >
+   **Set Multiple Curves / Points** and pick the new objects.
+
+What every wire and slider does, and why: **[docs/WHAT_LINKS_TO_WHAT.md](docs/WHAT_LINKS_TO_WHAT.md)**.
 
 To rebuild everything from scratch (both plans and the whole Grasshopper file), run
 `scripts/build_grasshopper_file.py` in Rhino with `_-RunPythonScript`.
@@ -136,7 +138,7 @@ Draw on these layers (names must match, closed polylines where it says so):
 | `SOLACE_Noise` | a point at each noise source (plant room, street, café…) |
 | `SOLACE_Quiet` | one closed polyline per quiet / refuge room |
 
-The pipelines in the Grasshopper file read these layers automatically. The units are
+Then set the five geometry params in the Grasshopper file to your objects. The units are
 metres.
 
 ## Results on the test plans
@@ -161,12 +163,12 @@ of the places that are still busy. That's exactly what the warnings measure.
 
 ```
 gh/
-  SOLACE.gh                  ready-made Grasshopper file (both plans, full chain)
+  SOLACE.gh                  ready-made Grasshopper file (one plan, full chain, left to right)
   SOLACE_test_plans.3dm      the two test plans on SOLACE_* layers
   SOLACE_GH File.gh          first version (hand-referenced curves)
 srcs/
   light_sight_1_analysis.py  component 1: grid, exposure, glare
-  sound_refuge.py            component B: noise, escape, score, warnings, report, CSV
+  sound_refuge.py            component B: noise, escape, score, warnings, report
   light_sight_2_visuals.py   component 2: heatmap, 3D landscape, contours, warnings, legend
   light_sight.py             components 1 + 2 in one script (early version)
 scripts/
@@ -175,6 +177,7 @@ scripts/
   build_grasshopper_file.py  builds SOLACE.gh and SOLACE_test_plans.3dm from scratch
 docs/
   GRASSHOPPER_SETUP.md       step-by-step setup, video shot list, troubleshooting
+  WHAT_LINKS_TO_WHAT.md      every wire and slider, and why it is there
   img/                       images in this README
 ```
 
@@ -209,7 +212,7 @@ IAAC MaAI, Computational Design.
 | | Part | Built |
 |---|---|---|
 | **Ugo** ([@ugomegwa](https://github.com/ugomegwa)) | Person A: Light & Sight | grid and isovist analysis (exposure, glare), first visuals component, test plans |
-| **Akanksha** ([@Akonkshi](https://github.com/Akonkshi)) | Person B: Sound & Refuge | noise and escape analysis, combined score and presets, warnings, room report and CSV, improved visuals (3D landscape, contours, beacons, wall gaps), the complete Grasshopper file and setup guide |
+| **Akanksha** ([@Akonkshi](https://github.com/Akonkshi)) | Person B: Sound & Refuge | noise and escape analysis, combined score and presets, warnings, room report, improved visuals (3D landscape, contours, beacons, wall gaps), the complete Grasshopper file and setup guide |
 
 ## References
 

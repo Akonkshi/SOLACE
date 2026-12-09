@@ -101,10 +101,11 @@ Pipelines update by themselves when you edit the drawing in Rhino.
 | `w_glare` | float | Item | **Number Slider** 0–3, set to **1** |
 | `w_noise` | float | Item | **Number Slider** 0–3, set to **1** |
 | `w_escape` | float | Item | **Number Slider** 0–3, set to **1** |
+| `half_dist` | float | Item | **Number Slider** 0.5–10, set to **3** (noise is half as loud at this distance) |
+| `wall_pass` | float | Item | **Number Slider** 0–1, set to **0.40** (share of noise through one wall) |
+| `far_walk` | float | Item | **Number Slider** 5–50, set to **20** (this walk counts as escape = 1) |
 | `warn_score` | float | Item | **Number Slider** 0–1, set to **0.50** |
 | `warn_dist` | float | Item | **Number Slider** 0–20, set to **6** |
-| `csv_path` | str | Item | **Panel** with a path, for example `C:\Users\<you>\Desktop\solace.csv` |
-| `export` | bool | Item | **Button** |
 
 **Outputs:** `noise_load`, `escape`, `escape_m`, `score`, `warnings`, `report`, `mean_score`, `info`
 
