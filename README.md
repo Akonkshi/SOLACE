@@ -116,13 +116,15 @@ Python scripts that Rhino runs.
 
 1. Download this repository and keep the folder somewhere it will stay.
 2. In Rhino type `_-RunPythonScript` and pick `scripts/install_solace.py`.
-3. Rhino now has two new commands: **`SOLACE`** and **`SolacePanel`**.
+3. A small **SOLACE toolbar** appears with two buttons, **SOLACE** and **SOLACE Panel**
+   (drag it wherever you like). The same two commands can also be typed: `SOLACE` and
+   `SolacePanel`.
 
 (If you moved the folder, run the installer again.)
 
 ### How to use it
 
-**1. Draw your plan.** Type `SOLACE` in an empty file: it creates the five layers below.
+**1. Draw your plan.** Click **SOLACE** in an empty file: it creates the five layers below.
 Draw on them, in metres.
 
 | Layer | What to draw |
@@ -133,7 +135,7 @@ Draw on them, in metres.
 | `SOLACE_Noise` | a point at each noise source (plant room, street, café…) |
 | `SOLACE_Quiet` | one closed polyline per quiet room |
 
-**2. Type `SOLACE` again.** The command line asks who the space is for
+**2. Click SOLACE again.** The command line asks who the space is for
 (`Balanced`, `NoiseSensitive`, `LightSensitive`, `NeedsRefuge`), what to show and whether you
 want the flat map or the 3D landscape. Press Enter. SOLACE draws on the **SOLACE results**
 layer:
@@ -146,12 +148,12 @@ layer:
 and prints one line, for example
 `SOLACE (Balanced): mean load 0.31, 29 warning spots, worst: Room 2 (mean 0.40)`.
 
-**3. Change the plan and type `SOLACE` again.** The old result is replaced, so you can try
+**3. Change the plan and click SOLACE again.** The old result is replaced, so you can try
 a design move and compare. `Ctrl+Z` undoes a run.
 
 ### Live sliders (optional)
 
-Type **`SolacePanel`**. It opens `gh/SOLACE.gh` in the background and shows the
+Click **SOLACE Panel** (or right-click SOLACE). It opens `gh/SOLACE.gh` in the background and shows the
 **Remote Control Panel** with four settings: who it is for, noise weight, how far is too far
 from a quiet room, and what to show. The map updates as you drag a slider *or* edit the
 drawing; there is nothing to connect. Type `Grasshopper` to see the full canvas.
@@ -208,8 +210,10 @@ srcs/
   sound_refuge.py            component B: noise, escape, score, warnings, report
   light_sight_2_visuals.py   component 2: heatmap, 3D landscape, contours, warnings, legend
   light_sight.py             components 1 + 2 in one script (early version)
+rhino/
+  SOLACE.rui                 the SOLACE toolbar (installed by install_solace.py)
 scripts/
-  install_solace.py          run once: adds the SOLACE and SolacePanel commands to Rhino
+  install_solace.py          run once: adds the SOLACE toolbar and the SOLACE / SolacePanel commands
   solace.py                  the SOLACE command: layers -> map, warnings, room scores
   solace_panel.py            the SolacePanel command: SOLACE.gh with sliders in the Remote Control Panel
   build_test_plan.py         draws the original test plan
