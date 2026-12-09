@@ -135,25 +135,25 @@ Draw on them, in metres.
 | `SOLACE_Noise` | a point at each noise source (plant room, street, café…) |
 | `SOLACE_Quiet` | one closed polyline per quiet room |
 
-**2. Click SOLACE again.** The command line asks who the space is for
-(`Balanced`, `NoiseSensitive`, `LightSensitive`, `NeedsRefuge`), what to show and whether you
-want the flat map or the 3D landscape. Press Enter. SOLACE draws on the **SOLACE results**
-layer:
+**2. Click SOLACE again.** The **SOLACE window** opens. It says what it found on the layers,
+and has three dropdowns: **Who is it for?** (Balanced, Noise sensitive, Light sensitive, Needs
+refuge), **Show** (sensory load, exposure, glare, noise, walk to a quiet room) and **View**
+(flat map or 3D landscape). Press **Run**. SOLACE draws on the **SOLACE results** layer:
 
-- **Map**: the coloured sensory map (switch the view to Shaded if you don't see colour)
+- **Map**: the coloured sensory map
 - **Warnings**: violet circles where it is busy *and* far from a quiet room
 - **Room scores**: each room's mean load
 - **3D landscape**: the same map raised in 3D
 
-and prints one line, for example
-`SOLACE (Balanced): mean load 0.31, 29 warning spots, worst: Room 2 (mean 0.40)`.
+and the window shows the mean load, the number of warning spots and every room, worst first.
+After the first run, changing a dropdown redraws straight away.
 
-**3. Change the plan and click SOLACE again.** The old result is replaced, so you can try
+**3. Change the plan and press Run again.** The old result is replaced, so you can try
 a design move and compare. `Ctrl+Z` undoes a run.
 
 ### Live sliders (optional)
 
-Click **SOLACE Panel** (or right-click SOLACE). It opens `gh/SOLACE.gh` in the background and shows the
+Click **SOLACE Panel**, **Live sliders...** in the window, or right-click SOLACE. It opens `gh/SOLACE.gh` in the background and shows the
 **Remote Control Panel** with four settings: who it is for, noise weight, how far is too far
 from a quiet room, and what to show. The map updates as you drag a slider *or* edit the
 drawing; there is nothing to connect. Type `Grasshopper` to see the full canvas.
